@@ -42,12 +42,12 @@ async def lifespan(_: FastAPI):
             f"DATABASE_URL=sqlite:///./krishimitra.db\n"
             f"CORS_ORIGINS=http://localhost:3000,http://localhost:5173,http://127.0.0.1:5173\n\n"
             f"# Copernicus Data Space Ecosystem (CDSE) credentials\n"
-            f"SENTINEL_CLIENT_ID={s.sentinel_client_id}\n"
-            f"SENTINEL_CLIENT_SECRET={s.sentinel_client_secret}\n"
+            f"SENTINEL_CLIENT_ID={s.sentinel_client_id or ''}\n"
+            f"SENTINEL_CLIENT_SECRET={s.sentinel_client_secret or ''}\n"
             f"SENTINEL_TOKEN_URL={s.sentinel_token_url}\n"
             f"SENTINEL_STATS_URL={s.sentinel_stats_url}\n\n"
             f"# Google Gemini API key\n"
-            f"GEMINI_API_KEY={s.gemini_api_key}\n\n"
+            f"GEMINI_API_KEY={s.gemini_api_key or ''}\n\n"
             f"CACHE_TTL_SECONDS=3600\n"
         )
         try:
